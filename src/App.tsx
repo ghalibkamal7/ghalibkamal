@@ -1,55 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Github, Moon, Sun, Menu, X } from 'lucide-react'
-
-type Project = {
-  name: string
-  description: string
-  tech: string[]
-  repo: string
-  live?: string
-  number: string
-}
-
-const projects: Project[] = [
-  {
-    number: '01',
-    name: 'GI-Meet',
-    description: 'A real-time communication platform with chat, voice and video calls, group meetings, stories, rooms, and live streaming features.',
-    tech: ['React', 'Vite', 'Firebase', 'LiveKit', 'Node.js'],
-    repo: 'https://github.com/ghalibkamal7/GI-Meet',
-    live: 'https://gimeet.vercel.app',
-  },
-  {
-    number: '02',
-    name: 'GIPlayer',
-    description: 'A premium installable media PWA with HLS playback, local files, subtitles, gesture controls, offline support, and playback memory.',
-    tech: ['React', 'TypeScript', 'HLS.js', 'PWA', 'Tailwind CSS'],
-    repo: 'https://github.com/ghalibkamal7/giplayer',
-    live: 'https://giplayer.vercel.app',
-  },
-  {
-    number: '03',
-    name: 'MatchUp',
-    description: 'A 3D vintage matchbox card game built as an interactive web experience.',
-    tech: ['JavaScript', 'Three.js', 'GSAP', 'Howler.js', 'Vite'],
-    repo: 'https://github.com/ghalibkamal7/MatchUp',
-  },
-  {
-    number: '04',
-    name: 'InstaTrack',
-    description: 'A JavaScript web application built with React and an Express-based development setup.',
-    tech: ['React', 'JavaScript', 'Express', 'Vite'],
-    repo: 'https://github.com/ghalibkamal7/instatrack',
-  },
-  {
-    number: '05',
-    name: 'Sahil Chowmein',
-    description: 'A Next.js restaurant website for browsing the Sahil Chowmein food experience.',
-    tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
-    repo: 'https://github.com/ghalibkamal7/sahilchowmein',
-    live: 'https://sahilchowmein.vercel.app',
-  },
-]
+import { projects } from './data/projects'
+import { ProjectCard } from './components/ProjectCard'
 
 const skills = [
   'React', 'TypeScript', 'JavaScript', 'Next.js', 'Vite',
@@ -124,28 +76,7 @@ function App() {
             <h2>Projects with purpose.</h2>
           </div>
           <div className="project-grid">
-            {projects.map((project) => (
-              <article className="project-card reveal" key={project.name}>
-                <div className="project-top">
-                  <span>{project.number}</span>
-                  <div className="project-links">
-                    {project.live && (
-                      <a href={project.live} target="_blank" rel="noreferrer" aria-label={`View ${project.name} live`}>
-                        <ArrowUpRight size={18} />
-                      </a>
-                    )}
-                    <a href={project.repo} target="_blank" rel="noreferrer" aria-label={`View ${project.name} source`}>
-                      <Github size={18} />
-                    </a>
-                  </div>
-                </div>
-                <h3>{project.name}</h3>
-                <p>{project.description}</p>
-                <ul aria-label={`${project.name} technologies`}>
-                  {project.tech.map((item) => <li key={item}>{item}</li>)}
-                </ul>
-              </article>
-            ))}
+            {projects.map((project) => <ProjectCard project={project} key={project.name} />)}
           </div>
         </section>
 
