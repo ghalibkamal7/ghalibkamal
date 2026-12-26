@@ -1,18 +1,11 @@
 import { useEffect, useRef } from 'react'
 import {
-  AmbientLight,
-  BufferAttribute,
-  BufferGeometry,
-  DirectionalLight,
+  BoxGeometry,
   Group,
   IcosahedronGeometry,
   Mesh,
   MeshBasicMaterial,
-  MeshPhysicalMaterial,
   PerspectiveCamera,
-  PointLight,
-  Points,
-  PointsMaterial,
   Scene,
   TorusGeometry,
   TorusKnotGeometry,
@@ -37,75 +30,51 @@ export function HeroScene() {
 
     const scene = new Scene()
     const camera = new PerspectiveCamera(34, 1, 0.1, 100)
-    camera.position.set(0, 0, 7.4)
+    camera.position.set(0, 0, 7)
 
     const sculpture = new Group()
     scene.add(sculpture)
 
-    const core = new Mesh(
-      new IcosahedronGeometry(1.12, 4),
-      new MeshPhysicalMaterial({
-        color: '#c8f17d',
-        roughness: 0.24,
-        metalness: 0.28,
-        clearcoat: 0.9,
-        clearcoatRoughness: 0.2,
-        emissive: '#223019',
-        emissiveIntensity: 0.22,
-      }),
+    const frame = new Mesh(
+      new IcosahedronGeometry(1.08, 1),
+      new MeshBasicMaterial({ color: '#8eacff', wireframe: true, transparent: true, opacity: 0.54 }),
     )
-    sculpture.add(core)
+    sculpture.add(frame)
 
     const knot = new Mesh(
-      new TorusKnotGeometry(0.74, 0.035, 180, 12, 2, 3),
-      new MeshPhysicalMaterial({ color: '#efe4cc', roughness: 0.22, metalness: 0.72 }),
+      new TorusKnotGeometry(0.67, 0.012, 144, 6, 2, 3),
+      new MeshBasicMaterial({ color: '#c0aaff', wireframe: true, transparent: true, opacity: 0.58 }),
     )
     sculpture.add(knot)
 
     const orbitA = new Mesh(
-      new TorusGeometry(1.72, 0.009, 6, 180),
-      new MeshBasicMaterial({ color: '#d9c6a2', transparent: true, opacity: 0.58 }),
+      new TorusGeometry(1.66, 0.006, 4, 160),
+      new MeshBasicMaterial({ color: '#7da5ff', transparent: true, opacity: 0.7 }),
     )
-    orbitA.rotation.set(0.8, -0.25, -0.4)
+    orbitA.rotation.set(0.82, -0.2, -0.43)
     sculpture.add(orbitA)
 
     const orbitB = new Mesh(
-      new TorusGeometry(2.02, 0.006, 6, 180),
-      new MeshBasicMaterial({ color: '#f07b60', transparent: true, opacity: 0.72 }),
+      new TorusGeometry(1.94, 0.005, 4, 160),
+      new MeshBasicMaterial({ color: '#bb9cff', transparent: true, opacity: 0.68 }),
     )
-    orbitB.rotation.set(-0.7, 0.5, 0.7)
+    orbitB.rotation.set(-0.68, 0.47, 0.66)
     sculpture.add(orbitB)
 
-    const starPositions = new Float32Array(180 * 3)
-    for (let index = 0; index < 180; index += 1) {
-      const y = 1 - (index / 179) * 2
-      const radius = Math.sqrt(1 - y * y)
-      const angle = Math.PI * (3 - Math.sqrt(5)) * index
-      const distance = 2.25 + ((index * 17) % 13) / 100
-      starPositions[index * 3] = Math.cos(angle) * radius * distance
-      starPositions[index * 3 + 1] = y * distance
-      starPositions[index * 3 + 2] = Math.sin(angle) * radius * distance
-    }
-    const starGeometry = new BufferGeometry()
-    starGeometry.setAttribute('position', new BufferAttribute(starPositions, 3))
-    const stars = new Points(
-      starGeometry,
-      new PointsMaterial({ color: '#f1e8d8', size: 0.022, transparent: true, opacity: 0.62, sizeAttenuation: true }),
+    const markerBlue = new Mesh(
+      new BoxGeometry(0.075, 0.075, 0.075),
+      new MeshBasicMaterial({ color: '#a7c0ff' }),
     )
-    scene.add(stars)
+    markerBlue.position.set(1.79, 0.34, 0.22)
+    sculpture.add(markerBlue)
+    const markerViolet = new Mesh(
+      new BoxGeometry(0.075, 0.075, 0.075),
+      new MeshBasicMaterial({ color: '#c0aaff' }),
+    )
+    markerViolet.position.set(-1.5, -0.85, -0.28)
+    sculpture.add(markerViolet)
 
-    scene.add(new AmbientLight('#dbe4dc', 1.25))
-    const keyLight = new DirectionalLight('#f3f0dc', 3.2)
-    keyLight.position.set(3, 4, 5)
-    scene.add(keyLight)
-    const fillLight = new PointLight('#f07b60', 34, 18)
-    fillLight.position.set(-3, -1, 3)
-    scene.add(fillLight)
-    const rimLight = new PointLight('#b5ed75', 28, 16)
-    rimLight.position.set(2, 2, -3)
-    scene.add(rimLight)
-
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35))
     renderer.setClearColor(0x000000, 0)
     renderer.domElement.setAttribute('aria-hidden', 'true')
     host.replaceChildren(renderer.domElement)
@@ -137,11 +106,10 @@ export function HeroScene() {
       frameId = 0
       if (disposed || !visible || document.hidden) return
       if (time - lastFrame >= 33) {
-        sculpture.rotation.y += 0.0028
-        knot.rotation.x += 0.002
-        stars.rotation.y -= 0.00035
-        sculpture.rotation.x += (pointerY * 0.12 - sculpture.rotation.x) * 0.025
-        sculpture.rotation.z += (pointerX * 0.12 - sculpture.rotation.z) * 0.025
+        sculpture.rotation.y += 0.0024
+        sculpture.rotation.x += (pointerY * 0.1 - sculpture.rotation.x) * 0.02
+        sculpture.rotation.z += (pointerX * 0.1 - sculpture.rotation.z) * 0.02
+        knot.rotation.x += 0.0018
         renderer.render(scene, camera)
         lastFrame = time
       }
@@ -174,6 +142,7 @@ export function HeroScene() {
     }
     const updatePointer = (event: PointerEvent) => {
       const bounds = host.getBoundingClientRect()
+      if (!bounds.width || !bounds.height) return
       pointerX = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2
       pointerY = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2
     }
@@ -194,7 +163,7 @@ export function HeroScene() {
       document.removeEventListener('visibilitychange', updateDocumentVisibility)
       host.removeEventListener('pointermove', updatePointer)
       scene.traverse((object) => {
-        if (object instanceof Mesh || object instanceof Points) {
+        if (object instanceof Mesh) {
           object.geometry.dispose()
           const materials = Array.isArray(object.material) ? object.material : [object.material]
           materials.forEach((material) => material.dispose())
