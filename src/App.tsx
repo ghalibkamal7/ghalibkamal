@@ -247,8 +247,13 @@ function App() {
             <p className="section-note">A selection of apps, tools, and interactive experiments made to solve practical problems.</p>
           </div>
           <div className="project-grid">
-            {projects.map((project) => (
-              <ProjectCard project={project} key={'urlOnly' in project ? project.url : project.name} />
+            {projects.map((project, index) => (
+              <ProjectCard
+                project={project}
+                index={index}
+                total={projects.length}
+                key={'urlOnly' in project ? project.url : project.name}
+              />
             ))}
           </div>
         </section>
