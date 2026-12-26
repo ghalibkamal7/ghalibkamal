@@ -91,7 +91,7 @@ function App() {
             <a href="#work" onClick={closeMenu}>Work</a>
             <a href="#about" onClick={closeMenu}>About</a>
             <a href="#skills" onClick={closeMenu}>Skills</a>
-            <a href="/resume.html" onClick={closeMenu}>Resume</a>
+            <a href="resume.html" onClick={closeMenu}>Resume</a>
             <a href="#contact" onClick={closeMenu}>Contact</a>
           </div>
           <button className="icon-button" type="button" onClick={() => setDark(!dark)} aria-label={`Switch to ${dark ? 'light' : 'dark'} theme`}>

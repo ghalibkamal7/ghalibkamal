@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ghalibkamal.github.io/sitemap.xml
+Sitemap: https://ghalibkamal7.github.io/sitemap.xml
