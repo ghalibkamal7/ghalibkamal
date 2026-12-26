@@ -17,7 +17,7 @@ npm run preview
 ```
 
 The configured Vite base path is `/`, because this is the username/root Pages
-repository. The production site is served at <https://ghalibkamal7.github.io/>.
+repository. The production site is served at <https://ghalibkamal.github.io/>.
 
 ## GitHub Pages deployment
 
