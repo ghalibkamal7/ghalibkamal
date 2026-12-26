@@ -6,6 +6,21 @@ type ProjectCardProps = {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
+  if ('urlOnly' in project) {
+    return (
+      <article className="project-card url-only-card reveal">
+        <a className="url-only-link" href={project.url} target="_blank" rel="noreferrer" aria-label={project.url}>
+          <span className="url-only-art" aria-hidden="true">
+            <span className="project-orbit project-orbit-one" />
+            <span className="project-orbit project-orbit-two" />
+            <ArrowUpRight size={36} />
+          </span>
+          <span className="url-only-address">{project.url}</span>
+        </a>
+      </article>
+    )
+  }
+
   return (
     <article className="project-card reveal">
       <div className={`project-art art-${project.art}`} aria-hidden="true">
@@ -23,11 +38,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 <ArrowUpRight size={18} />
               </a>
             )}
-            {project.repo && (
-              <a href={project.repo} target="_blank" rel="noreferrer" aria-label={`View ${project.name} source`}>
-                <Github size={18} />
-              </a>
-            )}
+            <a href={project.repo} target="_blank" rel="noreferrer" aria-label={`View ${project.name} source`}>
+              <Github size={18} />
+            </a>
           </div>
         </div>
         <h3>{project.name}</h3>

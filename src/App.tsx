@@ -76,7 +76,12 @@ function App() {
             <h2>Projects with purpose.</h2>
           </div>
           <div className="project-grid">
-            {projects.map((project) => <ProjectCard project={project} key={project.name} />)}
+            {projects.map((project) => (
+              <ProjectCard
+                project={project}
+                key={'urlOnly' in project ? project.url : project.name}
+              />
+            ))}
           </div>
         </section>
 
