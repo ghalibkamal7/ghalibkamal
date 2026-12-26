@@ -3,7 +3,7 @@ export type Project = {
   name: string
   description: string
   tech: string[]
-  repo: string
+  repo?: string
   live?: string
   art: string
   mark: string
@@ -107,5 +107,25 @@ export const projects: Project[] = [
     art: 'teenpatti',
     mark: 'TP',
     artLabel: 'Play a hand',
+  },
+  {
+    number: '10',
+    name: 'VaultSpace',
+    description: 'A private photo and video vault with local media storage and optional encrypted cloud backups.',
+    tech: ['React', 'TypeScript', 'Express', 'SQLite', 'AES-256-GCM'],
+    live: 'https://givault.pages.dev',
+    art: 'vaultspace',
+    mark: 'VS',
+    artLabel: 'Private media vault',
+  },
+  {
+    number: '11',
+    name: 'Deluxe Baraat',
+    description: 'A music station for Bhojpuri, Hindi, and DJ playlists, played through YouTube or Spotify embeds.',
+    tech: ['React', 'Vite', 'YouTube IFrame API', 'Spotify Embed', 'PWA'],
+    live: 'https://deluxebaraat.vercel.app',
+    art: 'deluxebaraat',
+    mark: 'DB',
+    artLabel: 'Bhojpuri · Hindi · DJ',
   },
 ]

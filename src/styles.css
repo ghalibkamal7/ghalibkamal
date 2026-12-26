@@ -86,6 +86,8 @@ button { font: inherit; }
 .art-vibekart { --art-start: #205143; --art-end: #173e56; --art-glow: rgba(110,224,152,.76); }
 .art-aief { --art-start: #34406f; --art-end: #3d2862; --art-glow: rgba(130,130,255,.8); }
 .art-teenpatti { --art-start: #692f38; --art-end: #3f223a; --art-glow: rgba(250,99,103,.76); }
+.art-vaultspace { --art-start: #244c63; --art-end: #24244d; --art-glow: rgba(84,184,225,.78); }
+.art-deluxebaraat { --art-start: #713523; --art-end: #4c1e31; --art-glow: rgba(255,164,70,.78); }
 .project-card-content { min-height: 280px; padding: 18px 21px 22px; display: flex; flex-direction: column; }
 .project-top { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 10px; letter-spacing: 1.1px; }
 .project-links { display: flex; gap: 8px; }

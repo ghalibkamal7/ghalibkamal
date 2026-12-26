@@ -23,9 +23,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 <ArrowUpRight size={18} />
               </a>
             )}
-            <a href={project.repo} target="_blank" rel="noreferrer" aria-label={`View ${project.name} source`}>
-              <Github size={18} />
-            </a>
+            {project.repo && (
+              <a href={project.repo} target="_blank" rel="noreferrer" aria-label={`View ${project.name} source`}>
+                <Github size={18} />
+              </a>
+            )}
           </div>
         </div>
         <h3>{project.name}</h3>
