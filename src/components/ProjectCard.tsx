@@ -14,17 +14,30 @@ export function ProjectCard({ project, index, total }: ProjectCardProps) {
 
   if ('urlOnly' in project) {
     return (
-      <article className={`project-card url-only-card reveal url-only-${index % 3}`}>
-        <a className="url-only-link" href={project.url} target="_blank" rel="noreferrer" aria-label={project.url}>
-          <span className="url-only-art" aria-hidden="true">
-            <span className="url-only-index">PROJECT {number}</span>
-            <ArrowUpRight size={30} />
-          </span>
-          <span className="url-only-address">
-            <span>{project.url}</span>
-            <ArrowUpRight size={18} />
-          </span>
-        </a>
+      <article className={`project-card reveal private-project-card private-project-${index % 3}`}>
+        <div className="project-art private-project-art" aria-hidden="true">
+          <div className="art-topline"><span>Live demo</span><span>GK / {number}</span></div>
+          <div className={`project-visual private-project-visual private-visual-${index % 3}`}>
+            <span className="private-visual-orbit" />
+            <span className="private-visual-panel private-panel-back"><i /><i /><i /></span>
+            <span className="private-visual-panel private-panel-front"><i /><i /><i /></span>
+            <span className="private-visual-spark private-spark-one" />
+            <span className="private-visual-spark private-spark-two" />
+          </div>
+          <div className="art-bottomline"><span>Live experience</span><span>{number} / {totalLabel}</span></div>
+        </div>
+        <div className="project-card-content">
+          <div className="project-top">
+            <span className="project-number">PROJECT <b>{number}</b></span>
+            <div className="project-links">
+              <a href={project.url} target="_blank" rel="noreferrer" aria-label={`Visit live demo ${project.url}`} className="project-link-live">
+                <ArrowUpRight size={18} />
+              </a>
+            </div>
+          </div>
+          <h3>Live demo</h3>
+          <p className="private-project-url">{project.url}</p>
+        </div>
       </article>
     )
   }
