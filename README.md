@@ -16,13 +16,16 @@ npm run build
 npm run preview
 ```
 
-The configured Vite base path is `/ghalibkamal/`.
+The configured Vite base path is `/`, because this is the username/root Pages
+repository. The production site is served at <https://ghalibkamal7.github.io/>.
 
 ## GitHub Pages deployment
 
-1. Push the repository to GitHub on the `main` branch.
+1. Push changes to the `main` branch.
 2. Open **Settings > Pages** in the GitHub repository.
 3. Under **Build and deployment**, select **GitHub Actions**.
 4. Use **Actions** to run or confirm the `Deploy portfolio` workflow.
 
-The workflow in `.github/workflows/deploy.yml` builds and deploys `dist` to GitHub Pages.
+The workflow in `.github/workflows/deploy.yml` builds and deploys the root-site
+assets in `dist` to GitHub Pages. Routes and static assets use root paths (for
+example, `/resume.html` and `/favicon.svg`).
