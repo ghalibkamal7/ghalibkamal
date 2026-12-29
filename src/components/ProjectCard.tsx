@@ -35,8 +35,8 @@ export function ProjectCard({ project, index, total }: ProjectCardProps) {
               </a>
             </div>
           </div>
-          <h3>Live demo</h3>
-          <p className="private-project-url">{project.url}</p>
+          <h3>{project.domain}</h3>
+          <p className="private-project-url">Live deployment · {project.url}</p>
         </div>
       </article>
     )
