@@ -1,31 +1,19 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  ArrowDown,
   ArrowUp,
   ArrowUpRight,
   Award,
-  Box,
-  Braces,
   Check,
-  Code2,
+  ChevronLeft,
+  ChevronRight,
   Copy,
-  Cpu,
-  Database,
-  FileCode2,
   Github,
-  GitBranch,
-  Globe,
   Linkedin,
   Mail,
   MapPin,
   Menu,
-  Moon,
   Orbit,
-  PanelsTopLeft,
-  Server,
-  Smartphone,
   Sparkles,
-  Sun,
   Terminal,
   X,
 } from 'lucide-react'
@@ -38,62 +26,124 @@ const HeroScene = lazy(() => import('./components/HeroScene').then(({ HeroScene 
 const navigation = [
   { id: 'top', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'education', label: 'Education' },
-  { id: 'work', label: 'Projects' },
+  { id: 'work', label: 'Work' },
   { id: 'skills', label: 'Skills' },
   { id: 'certificates', label: 'Certificates' },
+  { id: 'journey', label: 'Journey' },
   { id: 'contact', label: 'Contact' },
 ]
 
-const education = [
+const toolkitCards = [
   {
-    institution: 'Indian Institute of Technology Madras',
-    shortName: 'IIT Madras',
-    degree: 'BS in Data Science and Applications',
-    status: 'Currently pursuing',
-    completed: false,
+    title: 'Frontend & UI',
+    badge: 'Interface',
+    badgeClass: 'pill-coral',
+    description: 'Building fast, responsive, accessible interfaces with modern component architectures.',
+    tags: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS'],
   },
   {
-    institution: 'University of the People',
-    shortName: 'University of the People',
-    degree: 'BS in Computer Science',
-    status: 'Currently pursuing',
-    completed: false,
+    title: '3D & Creative Dev',
+    badge: 'Interactive',
+    badgeClass: 'pill-indigo',
+    description: 'Crafting WebGL galaxy scenes, 3D card games, and smooth motion choreography.',
+    tags: ['Three.js', 'WebGL', 'GSAP', 'Howler.js'],
   },
   {
-    institution: 'Aligarh Muslim University',
-    shortName: 'Aligarh Muslim University',
-    degree: 'Class XII — PCB',
-    status: 'Completed 2024',
-    completed: true,
+    title: 'Backend & APIs',
+    badge: 'Systems',
+    badgeClass: 'pill-emerald',
+    description: 'Designing REST APIs, real-time signaling, media pipelines, and serverless logic.',
+    tags: ['Node.js', 'Express', 'Python', 'FastAPI'],
   },
-]
-
-const skills = [
-  { name: 'React', icon: FileCode2, note: 'Frontend UI' },
-  { name: 'TypeScript', icon: Braces, note: 'Type Safety' },
-  { name: 'Next.js', icon: Globe, note: 'Full-Stack Web' },
-  { name: 'Three.js', icon: Box, note: '3D & WebGL' },
-  { name: 'JavaScript', icon: Code2, note: 'Core Language' },
-  { name: 'Python', icon: Cpu, note: 'Backend & AI' },
-  { name: 'FastAPI', icon: Server, note: 'REST APIs' },
-  { name: 'Node.js', icon: Server, note: 'Runtime & APIs' },
-  { name: 'Firebase', icon: Database, note: 'Auth & Realtime DB' },
-  { name: 'React Native', icon: Smartphone, note: 'Expo & Mobile' },
-  { name: 'Tailwind CSS', icon: PanelsTopLeft, note: 'Design Systems' },
-  { name: 'Git & GitHub', icon: GitBranch, note: 'Version Control' },
+  {
+    title: 'Mobile & PWA',
+    badge: 'Cross-Platform',
+    badgeClass: 'pill-amber',
+    description: 'Shipping offline-ready web apps and mobile experiences from a single codebase.',
+    tags: ['React Native', 'Expo', 'Capacitor', 'PWA'],
+  },
+  {
+    title: 'Cloud & Realtime',
+    badge: 'Infrastructure',
+    badgeClass: 'pill-coral',
+    description: 'Authentication, live databases, WebRTC rooms, and edge deployments.',
+    tags: ['Firebase', 'LiveKit', 'Cloudflare Workers', 'Vercel'],
+  },
+  {
+    title: 'Data & Workflow',
+    badge: 'Foundations',
+    badgeClass: 'pill-indigo',
+    description: 'Data science fundamentals, clean version control, and rapid prototyping.',
+    tags: ['Data Science', 'ML Basics', 'Git', 'GitHub'],
+  },
 ]
 
 const certificates = [
-  'Skill India Certificates',
-  'Cisco Participation Certificate',
-  'Atingi Machine Learning Certificate',
+  {
+    title: 'Machine Learning & AI',
+    issuer: 'Atingi',
+    label: 'Atingi Machine Learning Certificate',
+    badge: 'ML / AI',
+    badgeClass: 'pill-indigo',
+    index: '01',
+  },
+  {
+    title: 'Networking & Tech Foundations',
+    issuer: 'Cisco',
+    label: 'Cisco Participation Certificate',
+    badge: 'Verified',
+    badgeClass: 'pill-emerald',
+    index: '02',
+  },
+  {
+    title: 'National Skills Qualification',
+    issuer: 'Skill India',
+    label: 'Skill India Certificates',
+    badge: 'Skill India',
+    badgeClass: 'pill-amber',
+    index: '03',
+  },
+]
+
+const journeyMilestones = [
+  {
+    year: '2024',
+    title: 'Class XII — PCB',
+    org: 'Aligarh Muslim University',
+    description: 'Completed senior secondary education with a strong analytical foundation and started exploring software development.',
+    badge: 'Completed',
+    badgeClass: 'pill-emerald',
+  },
+  {
+    year: '2024',
+    title: 'BS Data Science & Applications',
+    org: 'IIT Madras',
+    description: 'Pursuing data science, mathematics, programming, and real-world problem solving through the IIT Madras program.',
+    badge: 'In Progress',
+    badgeClass: 'pill-amber',
+  },
+  {
+    year: '2025',
+    title: 'BS Computer Science',
+    org: 'University of the People',
+    description: 'Deepening core CS foundations—algorithms, systems, databases, and full-stack software engineering.',
+    badge: 'In Progress',
+    badgeClass: 'pill-indigo',
+  },
+  {
+    year: '2025–26',
+    title: '15+ Shipped Projects',
+    org: 'Full-Stack · 3D · AI',
+    description: 'Built and deployed real-time video apps (GI-Meet), 3D Three.js games (MatchUp), media PWAs, and FastAPI tools.',
+    badge: 'Shipping',
+    badgeClass: 'pill-coral',
+  },
 ]
 
 type FilterKey = 'all' | ProjectCategory | 'live'
 
 const projectFilters: { key: FilterKey; label: string }[] = [
-  { key: 'all', label: 'All' },
+  { key: 'all', label: 'All (15)' },
   { key: 'fullstack', label: 'Full-Stack' },
   { key: 'games', label: '3D & Games' },
   { key: 'tools', label: 'AI & Tools' },
@@ -101,10 +151,6 @@ const projectFilters: { key: FilterKey; label: string }[] = [
 ]
 
 function App() {
-  const [dark, setDark] = useState(() => {
-    const saved = localStorage.getItem('theme')
-    return saved ? saved === 'dark' : true
-  })
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('top')
   const [showTop, setShowTop] = useState(false)
@@ -112,6 +158,8 @@ function App() {
   const [terminalOpen, setTerminalOpen] = useState(false)
   const [projectFilter, setProjectFilter] = useState<FilterKey>('all')
   const [copiedEmail, setCopiedEmail] = useState(false)
+  const [certProgress, setCertProgress] = useState(33)
+  const certTrackRef = useRef<HTMLDivElement>(null)
 
   const filteredProjects = useMemo(() => {
     if (projectFilter === 'all') return projects
@@ -120,9 +168,8 @@ function App() {
   }, [projectFilter])
 
   useEffect(() => {
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-    localStorage.setItem('theme', dark ? 'dark' : 'light')
-  }, [dark])
+    document.documentElement.dataset.theme = 'dark'
+  }, [])
 
   useEffect(() => {
     const revealObserver = new IntersectionObserver(
@@ -174,189 +221,203 @@ function App() {
     }
   }
 
+  const handleCertScroll = () => {
+    const el = certTrackRef.current
+    if (!el) return
+    const maxScroll = el.scrollWidth - el.clientWidth
+    if (maxScroll <= 0) {
+      setCertProgress(100)
+      return
+    }
+    setCertProgress(Math.round((el.scrollLeft / maxScroll) * 100))
+  }
+
+  const scrollCerts = (dir: -1 | 1) => {
+    const el = certTrackRef.current
+    if (!el) return
+    el.scrollBy({ left: dir * 360, behavior: 'smooth' })
+  }
+
   return (
-    <>
-      <header className="nav-shell">
-        <nav className="nav section" aria-label="Primary navigation">
-          <a className="brand" href="#top" aria-label="Ghalib Kamal home" onClick={closeMenu}>
-            <span className="brand-mark">GK</span><span className="brand-period">.</span>
+    <div className="editorial-shell">
+      <div className="ambient-glow ambient-glow-hero" aria-hidden="true" />
+      <div className="ambient-glow ambient-glow-mid" aria-hidden="true" />
+      <div className="ambient-glow ambient-glow-low" aria-hidden="true" />
+
+      {/* Centered Floating Glassmorphic Pill Navbar */}
+      <header className="pill-nav-wrap">
+        <nav className="pill-nav" aria-label="Primary navigation">
+          <a className="pill-brand" href="#top" onClick={closeMenu}>
+            <span className="pill-dot" aria-hidden="true" />
+            <span>GK</span>
           </a>
-          <button
-            className="menu-button"
-            type="button"
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-expanded={menuOpen}
-            aria-controls="primary-links"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          >
-            {menuOpen ? <X size={19} /> : <Menu size={19} />}
-          </button>
-          <div className={`nav-links${menuOpen ? ' open' : ''}`} id="primary-links">
+
+          <div className={`pill-links${menuOpen ? ' open' : ''}`} id="primary-links">
             {navigation.map(({ id, label }) => (
               <a
+                key={id}
                 href={`#${id}`}
                 onClick={closeMenu}
                 aria-current={activeSection === id ? 'location' : undefined}
-                key={id}
               >
                 {label}
               </a>
             ))}
           </div>
+
           <button
-            className="icon-button"
             type="button"
+            className="pill-icon-btn"
             onClick={() => setTerminalOpen(true)}
             aria-label="Open interactive developer terminal"
             title="Open Terminal"
           >
-            <Terminal size={16} />
+            <Terminal size={15} />
           </button>
+
           <button
-            className="icon-button"
             type="button"
-            onClick={() => setDark((value) => !value)}
-            aria-label={`Switch to ${dark ? 'light' : 'dark'} theme`}
-            title="Toggle theme"
+            className="pill-menu-btn"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            aria-controls="primary-links"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           >
-            {dark ? <Sun size={17} /> : <Moon size={17} />}
+            {menuOpen ? <X size={17} /> : <Menu size={17} />}
           </button>
         </nav>
       </header>
 
       <main>
-        <section className="hero section" id="top" aria-labelledby="hero-title">
-          <div className="hero-copy reveal">
-            <div className="dev-status-pill">
-              <span className="status-pulse" aria-hidden="true" />
-              <span>AVAILABLE FOR COLLABORATION · FULL-STACK &amp; AI</span>
-            </div>
-            <p className="eyebrow"><span className="eyebrow-index">01</span> Hello, I&apos;m</p>
-            <h1 id="hero-title">Ghalib<br />Kamal<span>.</span></h1>
-            <p className="hero-role">Computer Science Student <span>&amp; Software Developer.</span></p>
-            <p className="hero-intro">I craft interactive web apps, 3D Three.js experiences, and AI-powered tools—turning ideas into fast, practical software.</p>
-            <div className="hero-actions">
-              <a className="button primary" href="#work">Explore My Work <ArrowUpRight size={17} /></a>
-              <button className="button secondary" type="button" onClick={() => setTerminalOpen(true)}>
-                <Terminal size={16} /> Launch Terminal
-              </button>
-            </div>
-            <div className="social-links" aria-label="Social links">
-              <a href="https://github.com/ghalibkamal7" target="_blank" rel="noreferrer" aria-label="GitHub">
-                <Github size={17} /><span>GitHub</span>
-              </a>
-              <a href="https://www.linkedin.com/in/ghalibkamal7/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                <Linkedin size={17} /><span>LinkedIn</span>
-              </a>
-              <a href="mailto:KAMALGHALIB690@GMAIL.COM" aria-label="Email Ghalib Kamal">
-                <Mail size={17} /><span>Email</span>
-              </a>
+        {/* Editorial Hero with Giant PORTFOLIO Text & Polished Portrait */}
+        <section className="reel-hero" id="top" aria-labelledby="hero-name">
+          <div className="hero-top-kicker">
+            <span className="status-pulse" aria-hidden="true" />
+            <span>GHALIB KAMAL · CS &amp; DATA SCIENCE · BIHAR, INDIA</span>
+          </div>
+
+          <div className="hero-stage">
+            <h1 className="giant-portfolio-word" aria-hidden="true">PORTFOLIO</h1>
+
+            {/* Floating micro-badges around portrait */}
+            <span className="float-badge float-badge-1 pill-amber">Full-Stack Dev</span>
+            <span className="float-badge float-badge-2 pill-indigo">Three.js / 3D</span>
+            <span className="float-badge float-badge-3 pill-emerald">IIT Madras</span>
+            <span className="float-badge float-badge-4 pill-coral">AI Builder</span>
+
+            <div className="portrait-wrap">
+              <div className="portrait-glow" aria-hidden="true" />
+              <img
+                src="/portrait.png"
+                alt="Portrait of Ghalib Kamal"
+                className="hero-portrait"
+              />
+              <div className="portrait-fade" aria-hidden="true" />
             </div>
           </div>
 
-          <div className="hero-visual reveal">
-            <div className="visual-topline">
-              <span>DEV WORKSPACE // 3D GALAXY</span>
-              <span>THREE.JS · WEBGL</span>
+          <div className="hero-bottom-meta">
+            <div className="hero-identity">
+              <h2 id="hero-name">Ghalib Kamal<span>.</span></h2>
+              <p>Computer Science &amp; Data Science student crafting interactive web apps, 3D experiences, and AI-powered tools.</p>
             </div>
-            <div className="scene-frame">
-              <Suspense fallback={<div className="hero-scene scene-loading" />}>
-                <HeroScene dark={dark} cameraMode={cameraMode} />
-              </Suspense>
-              <div className="scene-hud-top">
-                <span className="scene-live-badge"><Sparkles size={11} /> LIVE CODING SCENE</span>
+            <div className="hero-cta-group">
+              <a href="#work" className="reel-btn-primary">
+                Explore Work <ArrowUpRight size={16} />
+              </a>
+              <button type="button" className="reel-btn-ghost" onClick={() => setTerminalOpen(true)}>
+                <Terminal size={15} /> Launch Terminal
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* About + Interactive 3D Coding Developer Galaxy Workspace */}
+        <section className="reel-section about-reel" id="about" aria-labelledby="about-title">
+          <div className="about-reel-grid">
+            <div className="about-reel-copy reveal">
+              <p className="reel-kicker">01 — ABOUT &amp; 3D LAB</p>
+              <h2 className="reel-heading" id="about-title">
+                LEARNING<br /><span>BY MAKING.</span>
+              </h2>
+              <p className="reel-lead">
+                I&apos;m a developer from Bihar, India, pursuing a <strong>BS in Data Science and Applications at IIT Madras</strong> and a <strong>BS in Computer Science at University of the People</strong>.
+              </p>
+              <p className="reel-body">
+                Building real software is how I learn—from real-time WebRTC video platforms and offline media PWAs to 3D Three.js games and FastAPI utilities.
+              </p>
+
+              <div className="about-code-card" aria-label="Developer profile snippet">
+                <div className="code-card-head">
+                  <span>developer.ts</span>
+                  <button type="button" onClick={() => setTerminalOpen(true)}>Run in terminal</button>
+                </div>
+                <pre>
+                  <code>{`const ghalib = {
+  degrees: ['IIT Madras (BS DS)', 'UoPeople (BS CS)'],
+  focus:   ['Full-Stack', 'Three.js 3D', 'AI Tools'],
+  status:  'shipping -> learning -> repeating',
+};`}</code>
+                </pre>
+              </div>
+
+              <div className="about-location">
+                <MapPin size={15} />
+                <span>Bihar, India · Available for collaboration</span>
+              </div>
+            </div>
+
+            <div className="workspace-3d-card reveal">
+              <div className="workspace-3d-hud">
+                <span className="scene-live-badge">
+                  <Sparkles size={11} /> LIVE 3D WORKSPACE
+                </span>
                 <button
                   type="button"
                   className="scene-mode-btn"
-                  onClick={() => setCameraMode((mode) => (mode === 'desk' ? 'galaxy' : 'desk'))}
+                  onClick={() => setCameraMode((m) => (m === 'desk' ? 'galaxy' : 'desk'))}
                 >
                   <Orbit size={12} />
                   {cameraMode === 'desk' ? 'Galaxy Orbit' : 'Focus Desk'}
                 </button>
               </div>
-              <div className="visual-orbit-label">MOVE CURSOR TO ORBIT · BUILD / LEARN / SHIP</div>
-            </div>
-            <div className="visual-coordinate"><span>BIHAR, INDIA</span><span>CS &amp; DATA SCIENCE</span></div>
-          </div>
-
-          <a className="scroll-cue" href="#about"><span>Scroll to explore</span><ArrowDown size={15} /></a>
-          <div className="hero-index"><span>LEARNING THROUGH BUILDING</span><span>01 — 07</span></div>
-        </section>
-
-        <section className="about section section-rule" id="about" aria-labelledby="about-title">
-          <div className="about-heading reveal">
-            <p className="eyebrow"><span className="eyebrow-index">02</span> A little about me</p>
-            <h2 id="about-title">Learning by<br /><em>making.</em></h2>
-          </div>
-          <div className="about-copy reveal">
-            <p>I&apos;m a student from Bihar, India, pursuing a BS in Data Science and Applications at IIT Madras and a BS in Computer Science at the University of the People.</p>
-            <p>I&apos;m interested in software development, AI, and interactive 3D web experiences. Building real-world projects is how I explore ideas, sharpen my engineering skills, and keep growing as a developer.</p>
-            <div className="about-code-card" aria-label="Developer profile snippet">
-              <div className="code-card-head">
-                <span>developer.ts</span>
-                <button type="button" onClick={() => setTerminalOpen(true)}>Run in terminal</button>
+              <Suspense fallback={<div className="workspace-3d-fallback">Loading 3D scene…</div>}>
+                <HeroScene dark={true} cameraMode={cameraMode} />
+              </Suspense>
+              <div className="workspace-3d-caption">
+                <span>Move cursor to orbit · Three.js + 2,200 galaxy stars</span>
+                <span>01 / WEBGL</span>
               </div>
-              <pre>
-                <code>{`const ghalib = {
-  degrees: ['IIT Madras (BS DS)', 'UoPeople (BS CS)'],
-  building: ['Full-Stack Apps', 'Three.js Worlds', 'AI Tools'],
-  mindset: 'ship -> measure -> iterate',
-};`}</code>
-              </pre>
             </div>
-            <div className="about-note"><MapPin size={15} /><span>Bihar, India</span></div>
           </div>
         </section>
 
-        <section className="education section section-rule" id="education" aria-labelledby="education-title">
-          <div className="section-heading reveal">
+        {/* Selected Work */}
+        <section className="reel-section" id="work" aria-labelledby="work-title">
+          <div className="reel-section-head reveal">
             <div>
-              <p className="eyebrow"><span className="eyebrow-index">03</span> Education</p>
-              <h2 id="education-title">Curious by<br /><em>nature.</em></h2>
+              <p className="reel-kicker">02 — SELECTED WORK</p>
+              <h2 className="reel-heading" id="work-title">
+                BUILT WITH<br /><span>INTENTION.</span>
+              </h2>
             </div>
-            <p className="section-note">A continuing education across data science and computer science.</p>
-          </div>
-          <div className="education-list">
-            {education.map((item, index) => (
-              <article className="education-item reveal" key={item.institution}>
-                <span className="education-index">0{index + 1}</span>
-                <div className="education-main">
-                  <h3>{item.shortName}</h3>
-                  <p>{item.degree}</p>
-                </div>
-                <span className={`education-status${item.completed ? ' completed' : ''}`}>
-                  <span className="status-dot" />{item.status}
-                </span>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="work section section-rule" id="work" aria-labelledby="work-title">
-          <div className="section-heading reveal">
-            <div>
-              <p className="eyebrow"><span className="eyebrow-index">04</span> Selected work</p>
-              <h2 id="work-title">Made with<br /><em>intention.</em></h2>
+            <div className="project-filters" role="tablist" aria-label="Filter projects by category">
+              {projectFilters.map((filter) => (
+                <button
+                  key={filter.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={projectFilter === filter.key}
+                  className={`filter-pill${projectFilter === filter.key ? ' active' : ''}`}
+                  onClick={() => setProjectFilter(filter.key)}
+                >
+                  {filter.label}
+                </button>
+              ))}
             </div>
-            <p className="section-note">A selection of apps, 3D games, and AI utilities built to solve practical problems.</p>
           </div>
 
-          <div className="project-filters reveal" role="tablist" aria-label="Filter projects by category">
-            {projectFilters.map((filter) => (
-              <button
-                key={filter.key}
-                type="button"
-                role="tab"
-                aria-selected={projectFilter === filter.key}
-                className={`filter-pill${projectFilter === filter.key ? ' active' : ''}`}
-                onClick={() => setProjectFilter(filter.key)}
-              >
-                {filter.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="project-grid">
+          <div className="reel-project-grid">
             {filteredProjects.map((project, index) => (
               <ProjectCard
                 project={project}
@@ -368,70 +429,180 @@ function App() {
           </div>
         </section>
 
-        <section className="skills section section-rule" id="skills" aria-labelledby="skills-title">
-          <div className="section-heading reveal">
+        {/* THE TOOLKIT. (2x3 Bento Grid) */}
+        <section className="reel-section" id="skills" aria-labelledby="skills-title">
+          <div className="reel-section-head reveal">
             <div>
-              <p className="eyebrow"><span className="eyebrow-index">05</span> Tech stack</p>
-              <h2 id="skills-title">Tools I<br /><em>work with.</em></h2>
+              <p className="reel-kicker">03 — CAPABILITIES</p>
+              <h2 className="reel-heading" id="skills-title">
+                THE<br /><span>TOOLKIT.</span>
+              </h2>
             </div>
-            <p className="section-note">The languages, frameworks, and platforms powering my builds.</p>
+            <p className="reel-section-note">
+              Core technologies, frameworks, and tools I use to take ideas from prototype to production.
+            </p>
           </div>
-          <div className="skill-grid">
-            {skills.map(({ name, icon: Icon, note }, index) => (
-              <div className="skill-card reveal" key={name}>
-                <div className="skill-card-top"><span>{String(index + 1).padStart(2, '0')}</span><Icon size={20} strokeWidth={1.6} /></div>
-                <strong>{name}</strong>
-                <span className="skill-note">{note}</span>
-              </div>
-            ))}
-          </div>
-        </section>
 
-        <section className="certificates section section-rule" id="certificates" aria-labelledby="certificates-title">
-          <div className="section-heading reveal">
-            <div>
-              <p className="eyebrow"><span className="eyebrow-index">06</span> Certificates</p>
-              <h2 id="certificates-title">Learning,<br /><em>recognized.</em></h2>
-            </div>
-            <p className="section-note">A few milestones from a continuing journey of learning.</p>
-          </div>
-          <div className="certificate-list">
-            {certificates.map((certificate, index) => (
-              <article className="certificate-item reveal" key={certificate}>
-                <span className="certificate-index">0{index + 1}</span>
-                <Award size={19} strokeWidth={1.5} aria-hidden="true" />
-                <h3>{certificate}</h3>
+          <div className="toolkit-grid">
+            {toolkitCards.map((card, index) => (
+              <article className="toolkit-card reveal" key={card.title}>
+                <div className="toolkit-card-top">
+                  <span className="toolkit-index">0{index + 1}</span>
+                  <span className={`micro-pill ${card.badgeClass}`}>{card.badge}</span>
+                </div>
+                <h3>{card.title}</h3>
+                <p>{card.description}</p>
+                <div className="toolkit-tags">
+                  {card.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="contact section" id="contact" aria-labelledby="contact-title">
-          <div className="contact-inner reveal">
-            <p className="eyebrow"><span className="eyebrow-index">07</span> Contact</p>
-            <h2 id="contact-title">Have an idea?<br /><em>Let&apos;s connect.</em></h2>
-            <p className="contact-note">For thoughtful conversations, project ideas, or a simple hello.</p>
-            <div className="contact-links">
-              <a href="mailto:KAMALGHALIB690@GMAIL.COM"><Mail size={18} /><span>KAMALGHALIB690@GMAIL.COM</span><ArrowUpRight size={16} /></a>
-              <button type="button" className="contact-copy-btn" onClick={copyEmail}>
-                {copiedEmail ? <Check size={16} /> : <Copy size={16} />}
-                <span>{copiedEmail ? 'Email copied!' : 'Copy Email'}</span>
+        {/* MY CERTIFICATES. (Horizontal Carousel + Progress Bar) */}
+        <section className="reel-section" id="certificates" aria-labelledby="certs-title">
+          <div className="reel-section-head reveal">
+            <div>
+              <p className="reel-kicker">04 — RECOGNITION</p>
+              <h2 className="reel-heading" id="certs-title">
+                MY<br /><span>CERTIFICATES.</span>
+              </h2>
+            </div>
+            <div className="carousel-controls">
+              <button type="button" onClick={() => scrollCerts(-1)} aria-label="Scroll certificates left">
+                <ChevronLeft size={18} />
               </button>
-              <a href="https://github.com/ghalibkamal7" target="_blank" rel="noreferrer"><Github size={18} /><span>GitHub</span><ArrowUpRight size={16} /></a>
-              <a href="https://www.linkedin.com/in/ghalibkamal7/" target="_blank" rel="noreferrer"><Linkedin size={18} /><span>LinkedIn</span><ArrowUpRight size={16} /></a>
+              <button type="button" onClick={() => scrollCerts(1)} aria-label="Scroll certificates right">
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          </div>
+
+          <div className="cert-carousel" ref={certTrackRef} onScroll={handleCertScroll}>
+            {certificates.map((cert) => (
+              <article className="cert-reel-card reveal" key={cert.label}>
+                <div className="cert-reel-frame">
+                  <div className="cert-reel-top">
+                    <Award size={20} strokeWidth={1.6} />
+                    <span className={`micro-pill ${cert.badgeClass}`}>{cert.badge}</span>
+                  </div>
+                  <div className="cert-reel-body">
+                    <span className="cert-issuer">{cert.issuer}</span>
+                    <h3>{cert.title}</h3>
+                    <p>{cert.label}</p>
+                  </div>
+                  <div className="cert-reel-footer">
+                    <span>CERT // {cert.index}</span>
+                    <span>GHALIB KAMAL</span>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="cert-progress-track" aria-hidden="true">
+            <div className="cert-progress-bar" style={{ width: `${Math.max(24, certProgress)}%` }} />
+          </div>
+        </section>
+
+        {/* MY JOURNEY. (Glowing Curved Coral SVG Timeline) */}
+        <section className="reel-section" id="journey" aria-labelledby="journey-title">
+          <div className="reel-section-head reveal">
+            <div>
+              <p className="reel-kicker">05 — TIMELINE</p>
+              <h2 className="reel-heading" id="journey-title">
+                MY<br /><span>JOURNEY.</span>
+              </h2>
+            </div>
+            <p className="reel-section-note">
+              From curiosity to shipping full-stack apps, 3D experiences, and AI tools across two degrees.
+            </p>
+          </div>
+
+          <div className="journey-stage reveal">
+            <svg className="journey-curve" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <filter id="glow-coral" x="-20%" y="-40%" width="140%" height="180%">
+                  <feGaussianBlur stdDeviation="5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <path
+                d="M 40 120 C 200 30, 340 150, 520 80 C 700 10, 860 130, 1160 55"
+                fill="none"
+                stroke="#ff4d3d"
+                strokeWidth="3"
+                filter="url(#glow-coral)"
+                strokeLinecap="round"
+              />
+              <circle cx="150" cy="78" r="6" fill="#ff6b57" filter="url(#glow-coral)" />
+              <circle cx="450" cy="100" r="6" fill="#ff6b57" filter="url(#glow-coral)" />
+              <circle cx="750" cy="58" r="6" fill="#ff6b57" filter="url(#glow-coral)" />
+              <circle cx="1050" cy="76" r="6" fill="#ff6b57" filter="url(#glow-coral)" />
+            </svg>
+
+            <div className="journey-grid">
+              {journeyMilestones.map((step, idx) => (
+                <article className={`journey-card journey-card-${idx}`} key={`${step.year}-${step.title}`}>
+                  <div className="journey-card-top">
+                    <span className="journey-year">{step.year}</span>
+                    <span className={`micro-pill ${step.badgeClass}`}>{step.badge}</span>
+                  </div>
+                  <h3>{step.title}</h3>
+                  <span className="journey-org">{step.org}</span>
+                  <p>{step.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section className="reel-contact" id="contact" aria-labelledby="contact-title">
+          <div className="reel-contact-inner reveal">
+            <p className="reel-kicker">06 — CONTACT</p>
+            <h2 className="reel-heading contact-big" id="contact-title">
+              LET&apos;S<br /><span>CONNECT.</span>
+            </h2>
+            <p className="reel-body">For collaborations, internships, project ideas, or just a quick hello.</p>
+
+            <div className="reel-contact-actions">
+              <a href="mailto:KAMALGHALIB690@GMAIL.COM" className="reel-btn-primary">
+                <Mail size={16} /> KAMALGHALIB690@GMAIL.COM <ArrowUpRight size={15} />
+              </a>
+              <button type="button" className="reel-btn-ghost" onClick={copyEmail}>
+                {copiedEmail ? <Check size={16} /> : <Copy size={16} />}
+                <span>{copiedEmail ? 'Copied!' : 'Copy Email'}</span>
+              </button>
+              <a href="https://github.com/ghalibkamal7" target="_blank" rel="noreferrer" className="reel-btn-ghost">
+                <Github size={16} /> GitHub <ArrowUpRight size={14} />
+              </a>
+              <a href="https://www.linkedin.com/in/ghalibkamal7/" target="_blank" rel="noreferrer" className="reel-btn-ghost">
+                <Linkedin size={16} /> LinkedIn <ArrowUpRight size={14} />
+              </a>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="footer section">
-        <a className="brand" href="#top" aria-label="Back to top">
-          <span className="brand-mark">GK</span><span className="brand-period">.</span>
+      <footer className="reel-footer">
+        <a href="#top" className="pill-brand">
+          <span className="pill-dot" aria-hidden="true" />
+          <span>GHALIB KAMAL</span>
         </a>
-        <p>Designed &amp; Built by Ghalib Kamal</p>
-        <div className="footer-links">
-          <a href="https://github.com/ghalibkamal7" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={16} /></a>
-          <a href="https://www.linkedin.com/in/ghalibkamal7/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={16} /></a>
+        <p>Designed &amp; Built with React, TypeScript &amp; Three.js</p>
+        <div className="reel-footer-links">
+          <a href="https://github.com/ghalibkamal7" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <Github size={16} />
+          </a>
+          <a href="https://www.linkedin.com/in/ghalibkamal7/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <Linkedin size={16} />
+          </a>
         </div>
       </footer>
 
@@ -444,10 +615,10 @@ function App() {
       <DevTerminal
         open={terminalOpen}
         onClose={() => setTerminalOpen(false)}
-        onToggleTheme={() => setDark((v) => !v)}
+        onToggleTheme={() => {}}
         onToggleCamera={() => setCameraMode((m) => (m === 'desk' ? 'galaxy' : 'desk'))}
       />
-    </>
+    </div>
   )
 }
 
