@@ -216,9 +216,9 @@ export function HeroScene({ dark = true, cameraMode = 'desk' }: HeroSceneProps) 
     }
 
     const scene = new Scene()
-    const camera = new PerspectiveCamera(36, 1, 0.1, 100)
-    camera.position.set(1.35, 1.45, 5.2)
-    camera.lookAt(0, 0.35, 0)
+    const camera = new PerspectiveCamera(38, 1, 0.1, 120)
+    camera.position.set(2.95, 1.85, 3.15)
+    camera.lookAt(0, 0.36, 0)
 
     // Lighting
     const ambient = new AmbientLight(0x8faeff, 0.55)
@@ -243,23 +243,26 @@ export function HeroScene({ dark = true, cameraMode = 'desk' }: HeroSceneProps) 
     keyDir.position.set(2.5, 4, 3)
     scene.add(keyDir)
 
-    // 1. Galaxy Spiral Particle System
+    // 1. 4-Arm Rotating Spiral Galaxy (Warm Core → Violet & Blue Outer Arms)
     const starTexture = createStarTexture()
     const galaxyGroup = new Group()
+    galaxyGroup.rotation.set(0.28, 0.0, -0.08)
+    galaxyGroup.position.set(0, 0.35, -1.35)
     scene.add(galaxyGroup)
 
-    const galaxyCount = 2200
+    const galaxyCount = 3200
     const galaxyPositions = new Float32Array(galaxyCount * 3)
     const galaxyColors = new Float32Array(galaxyCount * 3)
-    const coreColor = new Color('#ffe4b5')
-    const armBlue = new Color('#7aa2ff')
-    const armViolet = new Color('#c084fc')
+    const coreWarm = new Color('#ffe2a8')
+    const midAmber = new Color('#ff9e64')
+    const armViolet = new Color('#a855f7')
+    const armBlue = new Color('#60a5fa')
 
     for (let i = 0; i < galaxyCount; i++) {
       const i3 = i * 3
-      const isDeepStar = i > galaxyCount * 0.78
+      const isDeepStar = i > galaxyCount * 0.82
       if (isDeepStar) {
-        const radius = 5.5 + Math.random() * 10
+        const radius = 6.5 + Math.random() * 14
         const theta = Math.random() * Math.PI * 2
         const phi = Math.acos(2 * Math.random() - 1)
         galaxyPositions[i3] = radius * Math.sin(phi) * Math.cos(theta)
@@ -271,18 +274,25 @@ export function HeroScene({ dark = true, cameraMode = 'desk' }: HeroSceneProps) 
         galaxyColors[i3 + 2] = c.b
       } else {
         const branches = 4
-        const radius = 0.6 + Math.pow(Math.random(), 1.35) * 6.2
+        const radius = Math.pow(Math.random(), 1.3) * 7.8
         const branchAngle = ((i % branches) / branches) * Math.PI * 2
-        const spinAngle = radius * 0.85
-        const scatter = (Math.random() - 0.5) * (0.28 + radius * 0.08)
+        const spinAngle = radius * 0.92
+        const spread = 0.16 + radius * 0.095
+        const scatterX = (Math.random() - 0.5) * spread * 2
+        const scatterY = (Math.random() - 0.5) * (0.28 + radius * 0.04)
+        const scatterZ = (Math.random() - 0.5) * spread * 2
 
-        galaxyPositions[i3] = Math.cos(branchAngle + spinAngle) * radius + scatter
-        galaxyPositions[i3 + 1] = (Math.random() - 0.5) * (0.55 + radius * 0.06) + 0.35
-        galaxyPositions[i3 + 2] = Math.sin(branchAngle + spinAngle) * radius + (Math.random() - 0.5) * 0.45 - 1.2
+        galaxyPositions[i3] = Math.cos(branchAngle + spinAngle) * radius + scatterX
+        galaxyPositions[i3 + 1] = scatterY
+        galaxyPositions[i3 + 2] = Math.sin(branchAngle + spinAngle) * radius + scatterZ
 
-        const mixed = coreColor
-          .clone()
-          .lerp(i % 2 === 0 ? armBlue : armViolet, Math.min(1, radius / 4.2))
+        const t = Math.min(1, radius / 6.2)
+        const outerColor = i % 2 === 0 ? armViolet : armBlue
+        const mixed =
+          t < 0.25
+            ? coreWarm.clone().lerp(midAmber, t / 0.25)
+            : midAmber.clone().lerp(outerColor, (t - 0.25) / 0.75)
+
         galaxyColors[i3] = mixed.r
         galaxyColors[i3 + 1] = mixed.g
         galaxyColors[i3 + 2] = mixed.b
@@ -293,32 +303,30 @@ export function HeroScene({ dark = true, cameraMode = 'desk' }: HeroSceneProps) 
     galaxyGeom.setAttribute('position', new BufferAttribute(galaxyPositions, 3))
     galaxyGeom.setAttribute('color', new BufferAttribute(galaxyColors, 3))
     const galaxyMat = new PointsMaterial({
-      size: 0.14,
+      size: 0.16,
       map: starTexture,
       vertexColors: true,
       transparent: true,
       depthWrite: false,
       blending: AdditiveBlending,
-      opacity: 0.9,
+      opacity: 0.92,
     })
     const galaxyPoints = new Points(galaxyGeom, galaxyMat)
     galaxyGroup.add(galaxyPoints)
 
     // Subtle cosmic orbital rings
     const orbitalRingA = new Mesh(
-      new TorusGeometry(2.65, 0.008, 8, 160),
-      new MeshBasicMaterial({ color: 0x7aa2ff, transparent: true, opacity: 0.25 }),
+      new TorusGeometry(3.2, 0.008, 8, 180),
+      new MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.28 }),
     )
-    orbitalRingA.rotation.set(1.18, 0.25, -0.3)
-    orbitalRingA.position.y = 0.35
+    orbitalRingA.rotation.set(1.22, 0.18, -0.25)
     galaxyGroup.add(orbitalRingA)
 
     const orbitalRingB = new Mesh(
-      new TorusGeometry(3.1, 0.006, 8, 160),
-      new MeshBasicMaterial({ color: 0xc084fc, transparent: true, opacity: 0.2 }),
+      new TorusGeometry(3.85, 0.006, 8, 180),
+      new MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.22 }),
     )
-    orbitalRingB.rotation.set(-0.95, -0.35, 0.4)
-    orbitalRingB.position.y = 0.35
+    orbitalRingB.rotation.set(-1.05, -0.28, 0.36)
     galaxyGroup.add(orbitalRingB)
 
     // 2. Developer Desk Setup
@@ -455,7 +463,7 @@ export function HeroScene({ dark = true, cameraMode = 'desk' }: HeroSceneProps) 
     devGroup.position.set(0, 0.12, 0.72)
     workspace.add(devGroup)
 
-    // Ergonomic Chair
+    // Ergonomic low-back chair (keeps head, shoulders, arms & keyboard clearly visible)
     const chairSeat = new Mesh(
       new BoxGeometry(0.56, 0.08, 0.52),
       new MeshStandardMaterial({ color: 0x171c2b, roughness: 0.7 }),
@@ -464,18 +472,18 @@ export function HeroScene({ dark = true, cameraMode = 'desk' }: HeroSceneProps) 
     devGroup.add(chairSeat)
 
     const chairBack = new Mesh(
-      new BoxGeometry(0.5, 0.76, 0.08),
+      new BoxGeometry(0.46, 0.34, 0.07),
       new MeshStandardMaterial({ color: 0x191f30, roughness: 0.65 }),
     )
-    chairBack.position.set(0, 0.48, 0.28)
+    chairBack.position.set(0, 0.24, 0.28)
     chairBack.rotation.x = -0.1
     devGroup.add(chairBack)
 
     const chairAccent = new Mesh(
-      new BoxGeometry(0.32, 0.035, 0.09),
-      new MeshBasicMaterial({ color: 0x7aa2ff, transparent: true, opacity: 0.6 }),
+      new BoxGeometry(0.28, 0.025, 0.08),
+      new MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.65 }),
     )
-    chairAccent.position.set(0, 0.72, 0.26)
+    chairAccent.position.set(0, 0.37, 0.27)
     devGroup.add(chairAccent)
 
     // Developer Torso (Hoodie)
@@ -604,10 +612,13 @@ export function HeroScene({ dark = true, cameraMode = 'desk' }: HeroSceneProps) 
         orbitalRingB.rotation.z -= dt * 0.06
         galaxyMat.opacity = darkRef.current ? 0.9 : 0.45
 
-        // Developer typing & focus animation
-        leftArmGroup.rotation.x = Math.sin(elapsed * 14) * 0.08
-        rightArmGroup.rotation.x = Math.cos(elapsed * 15.5) * 0.08
-        headGroup.rotation.y = Math.sin(elapsed * 0.7) * 0.14
+        // Developer typing & focus animation (clear visible hand & forearm motion)
+        leftArmGroup.rotation.x = Math.sin(elapsed * 16) * 0.14
+        leftArmGroup.rotation.z = Math.sin(elapsed * 8) * 0.04
+        rightArmGroup.rotation.x = Math.cos(elapsed * 17.5) * 0.14
+        rightArmGroup.rotation.z = Math.cos(elapsed * 9) * 0.04
+        ;(keyGlow.material as MeshBasicMaterial).opacity = 0.35 + Math.abs(Math.sin(elapsed * 11)) * 0.28
+        headGroup.rotation.y = Math.sin(elapsed * 0.75) * 0.12
         headGroup.rotation.x = Math.sin(elapsed * 1.4) * 0.04 - 0.06
         torsoGroup.position.y = 0.38 + Math.sin(elapsed * 2.1) * 0.008
 
@@ -619,15 +630,15 @@ export function HeroScene({ dark = true, cameraMode = 'desk' }: HeroSceneProps) 
           ;(dot.material as MeshBasicMaterial).opacity = (1 - cycle) * 0.35
         })
 
-        // Smooth camera target between 'desk' and 'galaxy' modes + pointer parallax
+        // Smooth camera target: ~42° side angle for 'desk' mode, wider sweep for 'galaxy' mode
         const isGalaxy = modeRef.current === 'galaxy'
-        const targetX = (isGalaxy ? 2.15 : 1.28) + pointerX * 0.55
-        const targetY = (isGalaxy ? 2.05 : 1.38) - pointerY * 0.35
-        const targetZ = isGalaxy ? 6.4 : 4.85
+        const targetX = (isGalaxy ? 3.85 : 2.95) + pointerX * 0.6
+        const targetY = (isGalaxy ? 2.55 : 1.85) - pointerY * 0.38
+        const targetZ = isGalaxy ? 5.65 : 3.15
         camera.position.x += (targetX - camera.position.x) * 0.05
         camera.position.y += (targetY - camera.position.y) * 0.05
         camera.position.z += (targetZ - camera.position.z) * 0.05
-        camera.lookAt(0, 0.35, 0)
+        camera.lookAt(0, 0.36, 0)
 
         renderer.render(scene, camera)
       }

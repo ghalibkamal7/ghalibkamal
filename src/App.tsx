@@ -13,7 +13,6 @@ import {
   MapPin,
   Menu,
   Orbit,
-  Sparkles,
   Terminal,
   X,
 } from 'lucide-react'
@@ -343,40 +342,36 @@ function App() {
       </header>
 
       <main>
-        {/* Editorial Hero with Giant PORTFOLIO Text & Polished Portrait */}
+        {/* Editorial Hero with Full-Bleed 3D Galaxy & Coding Developer */}
         <section className="reel-hero" id="top" aria-labelledby="hero-name">
-          <div className="hero-top-kicker">
-            <span className="status-pulse" aria-hidden="true" />
-            <span>GHALIB KAMAL · CS &amp; DATA SCIENCE · BIHAR, INDIA</span>
+          {/* Full-width, full-height 3D Canvas so orbital rings and galaxy particles never clip */}
+          <div className="hero-3d-fullbleed">
+            <Suspense fallback={<div className="workspace-3d-fallback">Loading 3D scene…</div>}>
+              <HeroScene dark={true} cameraMode={cameraMode} />
+            </Suspense>
+          </div>
+
+          <div className="hero-top-row">
+            <div className="hero-top-kicker">
+              <span className="status-pulse" aria-hidden="true" />
+              <span>GHALIB KAMAL · CS &amp; DATA SCIENCE</span>
+            </div>
+            <button
+              type="button"
+              className="scene-mode-btn"
+              onClick={() => setCameraMode((m) => (m === 'desk' ? 'galaxy' : 'desk'))}
+            >
+              <Orbit size={12} />
+              {cameraMode === 'desk' ? 'Galaxy Orbit' : 'Focus Desk'}
+            </button>
           </div>
 
           <div className="hero-stage">
             <h1 className="giant-portfolio-word" aria-hidden="true">PORTFOLIO</h1>
 
-            {/* Floating micro-badges */}
+            {/* Only 2 clean floating badges */}
             <span className="float-badge float-badge-1 pill-amber">Full-Stack Dev</span>
             <span className="float-badge float-badge-2 pill-indigo">Three.js / 3D</span>
-            <span className="float-badge float-badge-3 pill-emerald">IIT Madras</span>
-            <span className="float-badge float-badge-4 pill-coral">AI Builder</span>
-
-            <div className="hero-3d-center">
-              <div className="workspace-3d-hud hero-3d-hud">
-                <span className="scene-live-badge">
-                  <Sparkles size={11} /> LIVE 3D WORKSPACE
-                </span>
-                <button
-                  type="button"
-                  className="scene-mode-btn"
-                  onClick={() => setCameraMode((m) => (m === 'desk' ? 'galaxy' : 'desk'))}
-                >
-                  <Orbit size={12} />
-                  {cameraMode === 'desk' ? 'Galaxy Orbit' : 'Focus Desk'}
-                </button>
-              </div>
-              <Suspense fallback={<div className="workspace-3d-fallback">Loading 3D scene…</div>}>
-                <HeroScene dark={true} cameraMode={cameraMode} />
-              </Suspense>
-            </div>
           </div>
 
           <div className="hero-bottom-meta">
