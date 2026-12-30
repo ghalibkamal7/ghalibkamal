@@ -283,10 +283,28 @@ a:focus-visible {
   overflow: hidden;
 }
 
-.hero-3d-fullbleed {
+/* Layer 1: Galaxy backdrop strictly BEHIND "PORTFOLIO" */
+.hero-galaxy-layer {
   position: absolute;
   inset: 0;
   z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.galaxy-backdrop-host,
+.galaxy-backdrop-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Layer 3: Developer & desk strictly IN FRONT of "PORTFOLIO", lower down */
+.hero-dev-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
   width: 100%;
   height: 100%;
   pointer-events: auto;
@@ -338,32 +356,32 @@ a:focus-visible {
   position: relative;
   z-index: 2;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   flex: 1;
   min-height: clamp(340px, 52vh, 520px);
-  margin-block: 10px 8px;
+  padding-top: clamp(6px, 2vh, 22px);
   pointer-events: none;
 }
 
 .giant-portfolio-word {
-  position: absolute;
-  z-index: 0;
-  top: 48%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  position: relative;
+  z-index: 2;
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(92px, 21.5vw, 290px);
+  font-size: clamp(92px, 20vw, 270px);
   font-weight: 400;
-  line-height: 0.85;
-  letter-spacing: 0.012em;
+  line-height: 0.86;
+  letter-spacing: 0.015em;
   color: var(--coral);
-  opacity: 0.12;
+  opacity: 1;
   text-transform: uppercase;
   white-space: nowrap;
   user-select: none;
   pointer-events: none;
+  text-shadow:
+    0 12px 48px rgba(255, 65, 54, 0.36),
+    0 0 90px rgba(255, 77, 61, 0.22);
 }
 
 .hero-3d-center {

@@ -21,6 +21,7 @@ import { ProjectCard } from './components/ProjectCard'
 import { DevTerminal } from './components/DevTerminal'
 
 const HeroScene = lazy(() => import('./components/HeroScene').then(({ HeroScene }) => ({ default: HeroScene })))
+const GalaxyBackdrop = lazy(() => import('./components/GalaxyBackdrop').then(({ GalaxyBackdrop }) => ({ default: GalaxyBackdrop })))
 
 const navigation = [
   { id: 'top', label: 'Home' },
@@ -342,12 +343,12 @@ function App() {
       </header>
 
       <main>
-        {/* Editorial Hero with Full-Bleed 3D Galaxy & Coding Developer */}
+        {/* Editorial Hero: Layer 1 Galaxy → Layer 2 solid PORTFOLIO → Layer 3 Developer & Desk */}
         <section className="reel-hero" id="top" aria-labelledby="hero-name">
-          {/* Full-width, full-height 3D Canvas so orbital rings and galaxy particles never clip */}
-          <div className="hero-3d-fullbleed">
-            <Suspense fallback={<div className="workspace-3d-fallback">Loading 3D scene…</div>}>
-              <HeroScene dark={true} cameraMode={cameraMode} />
+          {/* Layer 1 (z-index: 1): Galaxy & Orbit Rings strictly BEHIND "PORTFOLIO" */}
+          <div className="hero-galaxy-layer" aria-hidden="true">
+            <Suspense fallback={null}>
+              <GalaxyBackdrop />
             </Suspense>
           </div>
 
@@ -366,12 +367,18 @@ function App() {
             </button>
           </div>
 
+          {/* Layer 2 (z-index: 2): Solid Coral "PORTFOLIO" positioned high just below nav */}
           <div className="hero-stage">
             <h1 className="giant-portfolio-word" aria-hidden="true">PORTFOLIO</h1>
-
-            {/* Only 2 clean floating badges */}
             <span className="float-badge float-badge-1 pill-amber">Full-Stack Dev</span>
             <span className="float-badge float-badge-2 pill-indigo">Three.js / 3D</span>
+          </div>
+
+          {/* Layer 3 (z-index: 3): Developer & Desk transparent canvas in front, lower so monitors touch only bottom of "PORTFOLIO" */}
+          <div className="hero-dev-layer">
+            <Suspense fallback={null}>
+              <HeroScene dark={true} cameraMode={cameraMode} />
+            </Suspense>
           </div>
 
           <div className="hero-bottom-meta">

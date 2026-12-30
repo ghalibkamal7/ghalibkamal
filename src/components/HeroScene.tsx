@@ -1,12 +1,8 @@
 import { useEffect, useRef } from 'react'
 import {
-  AdditiveBlending,
   AmbientLight,
   BoxGeometry,
-  BufferAttribute,
-  BufferGeometry,
   CanvasTexture,
-  Color,
   CylinderGeometry,
   DirectionalLight,
   DoubleSide,
@@ -18,8 +14,6 @@ import {
   PerspectiveCamera,
   PlaneGeometry,
   PointLight,
-  Points,
-  PointsMaterial,
   Scene,
   SphereGeometry,
   SRGBColorSpace,
@@ -30,23 +24,6 @@ import {
 type HeroSceneProps = {
   dark?: boolean
   cameraMode?: 'desk' | 'galaxy'
-}
-
-function createStarTexture(): CanvasTexture {
-  const canvas = document.createElement('canvas')
-  canvas.width = 64
-  canvas.height = 64
-  const ctx = canvas.getContext('2d')!
-  const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32)
-  gradient.addColorStop(0, 'rgba(255, 255, 255, 1)')
-  gradient.addColorStop(0.22, 'rgba(220, 235, 255, 0.85)')
-  gradient.addColorStop(0.55, 'rgba(143, 174, 255, 0.24)')
-  gradient.addColorStop(1, 'rgba(0, 0, 0, 0)')
-  ctx.fillStyle = gradient
-  ctx.fillRect(0, 0, 64, 64)
-  const texture = new CanvasTexture(canvas)
-  texture.colorSpace = SRGBColorSpace
-  return texture
 }
 
 function createCodeScreenTexture(): { texture: CanvasTexture; update: (tick: number) => void } {
@@ -216,9 +193,9 @@ export function HeroScene({ dark = true, cameraMode = 'desk' }: HeroSceneProps) 
     }
 
     const scene = new Scene()
-    const camera = new PerspectiveCamera(38, 1, 0.1, 120)
-    camera.position.set(2.95, 1.85, 3.15)
-    camera.lookAt(0, 0.36, 0)
+    const camera = new PerspectiveCamera(36, 1, 0.1, 100)
+    camera.position.set(3.45, 2.1, 3.75)
+    camera.lookAt(0, 0.72, 0)
 
     // Lighting
     const ambient = new AmbientLight(0x8faeff, 0.55)
@@ -243,95 +220,10 @@ export function HeroScene({ dark = true, cameraMode = 'desk' }: HeroSceneProps) 
     keyDir.position.set(2.5, 4, 3)
     scene.add(keyDir)
 
-    // 1. 4-Arm Rotating Spiral Galaxy (Warm Core → Violet & Blue Outer Arms)
-    const starTexture = createStarTexture()
-    const galaxyGroup = new Group()
-    galaxyGroup.rotation.set(0.28, 0.0, -0.08)
-    galaxyGroup.position.set(0, 0.35, -1.35)
-    scene.add(galaxyGroup)
-
-    const galaxyCount = 3200
-    const galaxyPositions = new Float32Array(galaxyCount * 3)
-    const galaxyColors = new Float32Array(galaxyCount * 3)
-    const coreWarm = new Color('#ffe2a8')
-    const midAmber = new Color('#ff9e64')
-    const armViolet = new Color('#a855f7')
-    const armBlue = new Color('#60a5fa')
-
-    for (let i = 0; i < galaxyCount; i++) {
-      const i3 = i * 3
-      const isDeepStar = i > galaxyCount * 0.82
-      if (isDeepStar) {
-        const radius = 6.5 + Math.random() * 14
-        const theta = Math.random() * Math.PI * 2
-        const phi = Math.acos(2 * Math.random() - 1)
-        galaxyPositions[i3] = radius * Math.sin(phi) * Math.cos(theta)
-        galaxyPositions[i3 + 1] = radius * Math.sin(phi) * Math.sin(theta)
-        galaxyPositions[i3 + 2] = radius * Math.cos(phi) - 2
-        const c = armBlue.clone().lerp(armViolet, Math.random())
-        galaxyColors[i3] = c.r
-        galaxyColors[i3 + 1] = c.g
-        galaxyColors[i3 + 2] = c.b
-      } else {
-        const branches = 4
-        const radius = Math.pow(Math.random(), 1.3) * 7.8
-        const branchAngle = ((i % branches) / branches) * Math.PI * 2
-        const spinAngle = radius * 0.92
-        const spread = 0.16 + radius * 0.095
-        const scatterX = (Math.random() - 0.5) * spread * 2
-        const scatterY = (Math.random() - 0.5) * (0.28 + radius * 0.04)
-        const scatterZ = (Math.random() - 0.5) * spread * 2
-
-        galaxyPositions[i3] = Math.cos(branchAngle + spinAngle) * radius + scatterX
-        galaxyPositions[i3 + 1] = scatterY
-        galaxyPositions[i3 + 2] = Math.sin(branchAngle + spinAngle) * radius + scatterZ
-
-        const t = Math.min(1, radius / 6.2)
-        const outerColor = i % 2 === 0 ? armViolet : armBlue
-        const mixed =
-          t < 0.25
-            ? coreWarm.clone().lerp(midAmber, t / 0.25)
-            : midAmber.clone().lerp(outerColor, (t - 0.25) / 0.75)
-
-        galaxyColors[i3] = mixed.r
-        galaxyColors[i3 + 1] = mixed.g
-        galaxyColors[i3 + 2] = mixed.b
-      }
-    }
-
-    const galaxyGeom = new BufferGeometry()
-    galaxyGeom.setAttribute('position', new BufferAttribute(galaxyPositions, 3))
-    galaxyGeom.setAttribute('color', new BufferAttribute(galaxyColors, 3))
-    const galaxyMat = new PointsMaterial({
-      size: 0.16,
-      map: starTexture,
-      vertexColors: true,
-      transparent: true,
-      depthWrite: false,
-      blending: AdditiveBlending,
-      opacity: 0.92,
-    })
-    const galaxyPoints = new Points(galaxyGeom, galaxyMat)
-    galaxyGroup.add(galaxyPoints)
-
-    // Subtle cosmic orbital rings
-    const orbitalRingA = new Mesh(
-      new TorusGeometry(3.2, 0.008, 8, 180),
-      new MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.28 }),
-    )
-    orbitalRingA.rotation.set(1.22, 0.18, -0.25)
-    galaxyGroup.add(orbitalRingA)
-
-    const orbitalRingB = new Mesh(
-      new TorusGeometry(3.85, 0.006, 8, 180),
-      new MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.22 }),
-    )
-    orbitalRingB.rotation.set(-1.05, -0.28, 0.36)
-    galaxyGroup.add(orbitalRingB)
-
-    // 2. Developer Desk Setup
+    // Developer Desk Setup (galaxy lives in separate GalaxyBackdrop layer behind "PORTFOLIO")
     const workspace = new Group()
-    workspace.position.set(0, -0.22, 0)
+    workspace.position.set(0, -0.52, 0)
+    workspace.scale.setScalar(0.84)
     scene.add(workspace)
 
     const deskMat = new MeshStandardMaterial({ color: 0x161b2a, roughness: 0.45, metalness: 0.35 })
@@ -606,12 +498,6 @@ export function HeroScene({ dark = true, cameraMode = 'desk' }: HeroSceneProps) 
           lastScreenUpdate = elapsed
         }
 
-        // Galaxy slow rotation & orbital rings
-        galaxyPoints.rotation.y += dt * 0.045
-        orbitalRingA.rotation.z += dt * 0.08
-        orbitalRingB.rotation.z -= dt * 0.06
-        galaxyMat.opacity = darkRef.current ? 0.9 : 0.45
-
         // Developer typing & focus animation (clear visible hand & forearm motion)
         leftArmGroup.rotation.x = Math.sin(elapsed * 16) * 0.14
         leftArmGroup.rotation.z = Math.sin(elapsed * 8) * 0.04
@@ -630,15 +516,15 @@ export function HeroScene({ dark = true, cameraMode = 'desk' }: HeroSceneProps) 
           ;(dot.material as MeshBasicMaterial).opacity = (1 - cycle) * 0.35
         })
 
-        // Smooth camera target: ~42° side angle for 'desk' mode, wider sweep for 'galaxy' mode
+        // Smooth camera target: ~42° side angle, lower framing so monitors overlap only bottom of "PORTFOLIO"
         const isGalaxy = modeRef.current === 'galaxy'
-        const targetX = (isGalaxy ? 3.85 : 2.95) + pointerX * 0.6
-        const targetY = (isGalaxy ? 2.55 : 1.85) - pointerY * 0.38
-        const targetZ = isGalaxy ? 5.65 : 3.15
+        const targetX = (isGalaxy ? 4.35 : 3.45) + pointerX * 0.6
+        const targetY = (isGalaxy ? 2.85 : 2.1) - pointerY * 0.35
+        const targetZ = isGalaxy ? 5.6 : 3.75
         camera.position.x += (targetX - camera.position.x) * 0.05
         camera.position.y += (targetY - camera.position.y) * 0.05
         camera.position.z += (targetZ - camera.position.z) * 0.05
-        camera.lookAt(0, 0.36, 0)
+        camera.lookAt(0, 0.72, 0)
 
         renderer.render(scene, camera)
       }
@@ -692,13 +578,12 @@ export function HeroScene({ dark = true, cameraMode = 'desk' }: HeroSceneProps) 
       document.removeEventListener('visibilitychange', updateDocumentVisibility)
       host.removeEventListener('pointermove', updatePointer)
       scene.traverse((object) => {
-        if (object instanceof Mesh || object instanceof Points) {
+        if (object instanceof Mesh) {
           object.geometry.dispose()
           const materials = Array.isArray(object.material) ? object.material : [object.material]
           materials.forEach((material) => material.dispose())
         }
       })
-      starTexture.dispose()
       codeTex.dispose()
       termTex.dispose()
       renderer.dispose()
