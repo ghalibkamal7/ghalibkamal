@@ -299,20 +299,29 @@ function App() {
           <div className="hero-stage">
             <h1 className="giant-portfolio-word" aria-hidden="true">PORTFOLIO</h1>
 
-            {/* Floating micro-badges around portrait */}
+            {/* Floating micro-badges */}
             <span className="float-badge float-badge-1 pill-amber">Full-Stack Dev</span>
             <span className="float-badge float-badge-2 pill-indigo">Three.js / 3D</span>
             <span className="float-badge float-badge-3 pill-emerald">IIT Madras</span>
             <span className="float-badge float-badge-4 pill-coral">AI Builder</span>
 
-            <div className="portrait-wrap">
-              <div className="portrait-glow" aria-hidden="true" />
-              <img
-                src="/portrait.png"
-                alt="Portrait of Ghalib Kamal"
-                className="hero-portrait"
-              />
-              <div className="portrait-fade" aria-hidden="true" />
+            <div className="hero-3d-center">
+              <div className="workspace-3d-hud hero-3d-hud">
+                <span className="scene-live-badge">
+                  <Sparkles size={11} /> LIVE 3D WORKSPACE
+                </span>
+                <button
+                  type="button"
+                  className="scene-mode-btn"
+                  onClick={() => setCameraMode((m) => (m === 'desk' ? 'galaxy' : 'desk'))}
+                >
+                  <Orbit size={12} />
+                  {cameraMode === 'desk' ? 'Galaxy Orbit' : 'Focus Desk'}
+                </button>
+              </div>
+              <Suspense fallback={<div className="workspace-3d-fallback">Loading 3D scene…</div>}>
+                <HeroScene dark={true} cameraMode={cameraMode} />
+              </Suspense>
             </div>
           </div>
 
@@ -332,11 +341,11 @@ function App() {
           </div>
         </section>
 
-        {/* About + Interactive 3D Coding Developer Galaxy Workspace */}
+        {/* About */}
         <section className="reel-section about-reel" id="about" aria-labelledby="about-title">
           <div className="about-reel-grid">
             <div className="about-reel-copy reveal">
-              <p className="reel-kicker">01 — ABOUT &amp; 3D LAB</p>
+              <p className="reel-kicker">01 — ABOUT ME</p>
               <h2 className="reel-heading" id="about-title">
                 LEARNING<br /><span>BY MAKING.</span>
               </h2>
@@ -346,48 +355,29 @@ function App() {
               <p className="reel-body">
                 Building real software is how I learn—from real-time WebRTC video platforms and offline media PWAs to 3D Three.js games and FastAPI utilities.
               </p>
-
-              <div className="about-code-card" aria-label="Developer profile snippet">
-                <div className="code-card-head">
-                  <span>developer.ts</span>
-                  <button type="button" onClick={() => setTerminalOpen(true)}>Run in terminal</button>
-                </div>
-                <pre>
-                  <code>{`const ghalib = {
-  degrees: ['IIT Madras (BS DS)', 'UoPeople (BS CS)'],
-  focus:   ['Full-Stack', 'Three.js 3D', 'AI Tools'],
-  status:  'shipping -> learning -> repeating',
-};`}</code>
-                </pre>
-              </div>
-
               <div className="about-location">
                 <MapPin size={15} />
                 <span>Bihar, India · Available for collaboration</span>
               </div>
             </div>
 
-            <div className="workspace-3d-card reveal">
-              <div className="workspace-3d-hud">
-                <span className="scene-live-badge">
-                  <Sparkles size={11} /> LIVE 3D WORKSPACE
-                </span>
-                <button
-                  type="button"
-                  className="scene-mode-btn"
-                  onClick={() => setCameraMode((m) => (m === 'desk' ? 'galaxy' : 'desk'))}
-                >
-                  <Orbit size={12} />
-                  {cameraMode === 'desk' ? 'Galaxy Orbit' : 'Focus Desk'}
-                </button>
+            <div className="about-code-card about-code-feature reveal" aria-label="Developer profile snippet">
+              <div className="code-card-head">
+                <span>developer.ts</span>
+                <button type="button" onClick={() => setTerminalOpen(true)}>Run in terminal</button>
               </div>
-              <Suspense fallback={<div className="workspace-3d-fallback">Loading 3D scene…</div>}>
-                <HeroScene dark={true} cameraMode={cameraMode} />
-              </Suspense>
-              <div className="workspace-3d-caption">
-                <span>Move cursor to orbit · Three.js + 2,200 galaxy stars</span>
-                <span>01 / WEBGL</span>
-              </div>
+              <pre>
+                <code>{`const ghalib = {
+  role:    'CS & Data Science Student / Dev',
+  degrees: [
+    'IIT Madras — BS Data Science',
+    'University of the People — BS CS',
+  ],
+  focus:   ['Full-Stack', 'Three.js 3D', 'AI Tools'],
+  shipped: '15+ web apps, games & APIs',
+  status:  'shipping -> learning -> repeating',
+};`}</code>
+              </pre>
             </div>
           </div>
         </section>
