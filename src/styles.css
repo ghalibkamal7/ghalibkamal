@@ -916,6 +916,7 @@ a:focus-visible {
 
 .cert-reel-footer {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   padding-top: 14px;
   border-top: 1px solid var(--line);
@@ -923,6 +924,19 @@ a:focus-visible {
   font-size: 9.5px;
   letter-spacing: 0.1em;
   color: var(--quiet);
+}
+
+.cert-verify-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--coral-bright);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.cert-verify-link:hover {
+  color: #fff;
+  transform: translateX(2px);
 }
 
 .cert-progress-track {

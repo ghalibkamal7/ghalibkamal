@@ -80,28 +80,82 @@ const toolkitCards = [
 
 const certificates = [
   {
+    title: 'Software Engineering Job Simulation',
+    issuer: 'JPMorganChase · Forage',
+    label: 'Issued Jun 2026 · ID: xNy4ycNxWc9d9DWXp',
+    badge: 'Software Eng',
+    badgeClass: 'pill-coral',
+    url: 'https://www.theforage.com/completion-certificates/Sj7temL583QAYpHXD/E6McHJDKsQYh79moz_Sj7temL583QAYpHXD_6a36229946f317f60a2c1928_1781956424857_completion_certificate.pdf',
+    index: '01',
+  },
+  {
+    title: 'GenAI Powered Data Analytics',
+    issuer: 'Tata · Forage',
+    label: 'Issued Jun 2026 · ID: xQ5od3YDd3dvsdHHx',
+    badge: 'GenAI / Data',
+    badgeClass: 'pill-indigo',
+    url: 'https://www.theforage.com/completion-certificates/ifobHAoMjQs9s6bKS/gMTdCXwDdLYoXZ3wG_ifobHAoMjQs9s6bKS_697281d76baa20bfff1a4c3c_1782181396321_completion_certificate.pdf',
+    index: '02',
+  },
+  {
+    title: 'CS107: C++ Programming',
+    issuer: 'Saylor University',
+    label: 'Issued Jun 2026 · ID: 2685821477GK',
+    badge: 'Core CS',
+    badgeClass: 'pill-amber',
+    url: 'https://learn.saylor.org/admin/tool/certificate/index.php?code=2685821477GK',
+    index: '03',
+  },
+  {
+    title: 'AI and Automation in the Workplace',
+    issuer: 'University of the People',
+    label: 'Issued Jul 2026 · ID: 52755721-4c74-42f6',
+    badge: 'AI / Automation',
+    badgeClass: 'pill-emerald',
+    url: 'https://co-curricular-events.uopeople.edu/credentials/52755721-4c74-42f6-bf72-88618e275367',
+    index: '04',
+  },
+  {
+    title: 'Cybersecurity Job Simulation',
+    issuer: 'Mastercard · Forage',
+    label: 'Issued Jun 2026 · ID: mJ6vJdXH49Bqephkg',
+    badge: 'Cybersecurity',
+    badgeClass: 'pill-coral',
+    url: 'https://www.theforage.com/completion-certificates/mfxGwGDp6WkQmtmTf/vcKAB5yYAgvemepGQ_mfxGwGDp6WkQmtmTf_6a36229946f317f60a2c1928_1781957875888_completion_certificate.pdf',
+    index: '05',
+  },
+  {
+    title: 'Data Analytics Job Simulation',
+    issuer: 'Quantium · Forage',
+    label: 'Issued Jun 2026 · ID: YknhfTeJELgsbyXt6',
+    badge: 'Data Analytics',
+    badgeClass: 'pill-indigo',
+    url: 'https://www.theforage.com/completion-certificates/32A6DqtsbF7LbKdcq/NkaC7knWtjSbi6aYv_32A6DqtsbF7LbKdcq_6a36229946f317f60a2c1928_1781957410043_completion_certificate.pdf',
+    index: '06',
+  },
+  {
+    title: 'SOAR — AI to Acquire',
+    issuer: 'Microsoft',
+    label: 'Artificial Intelligence Foundations',
+    badge: 'Microsoft AI',
+    badgeClass: 'pill-amber',
+    index: '07',
+  },
+  {
     title: 'Machine Learning & AI',
     issuer: 'Atingi',
     label: 'Atingi Machine Learning Certificate',
     badge: 'ML / AI',
-    badgeClass: 'pill-indigo',
-    index: '01',
-  },
-  {
-    title: 'Networking & Tech Foundations',
-    issuer: 'Cisco',
-    label: 'Cisco Participation Certificate',
-    badge: 'Verified',
     badgeClass: 'pill-emerald',
-    index: '02',
+    index: '08',
   },
   {
-    title: 'National Skills Qualification',
-    issuer: 'Skill India',
-    label: 'Skill India Certificates',
-    badge: 'Skill India',
-    badgeClass: 'pill-amber',
-    index: '03',
+    title: 'Data Science & Analytics',
+    issuer: 'HP LIFE',
+    label: 'HP LIFE Online Course',
+    badge: 'Data Science',
+    badgeClass: 'pill-coral',
+    index: '09',
   },
 ]
 
@@ -486,7 +540,13 @@ function App() {
                   </div>
                   <div className="cert-reel-footer">
                     <span>CERT // {cert.index}</span>
-                    <span>GHALIB KAMAL</span>
+                    {'url' in cert && cert.url ? (
+                      <a href={cert.url} target="_blank" rel="noreferrer" className="cert-verify-link">
+                        Verify <ArrowUpRight size={12} />
+                      </a>
+                    ) : (
+                      <span>VERIFIED</span>
+                    )}
                   </div>
                 </div>
               </article>
