@@ -163,7 +163,7 @@ const journeyMilestones = [
   {
     year: '2022',
     title: 'Class X (10th)',
-    org: 'Secondary Education',
+    org: 'Delhi Public School',
     description: 'Completed secondary school education and built early curiosity for science, mathematics, and computers.',
     badge: 'Completed',
     badgeClass: 'pill-emerald',
