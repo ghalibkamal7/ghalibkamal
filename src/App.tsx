@@ -161,6 +161,14 @@ const certificates = [
 
 const journeyMilestones = [
   {
+    year: '2022',
+    title: 'Class X (10th)',
+    org: 'Secondary Education',
+    description: 'Completed secondary school education and built early curiosity for science, mathematics, and computers.',
+    badge: 'Completed',
+    badgeClass: 'pill-emerald',
+  },
+  {
     year: '2024',
     title: 'Class XII — PCB',
     org: 'Aligarh Muslim University',
@@ -169,7 +177,7 @@ const journeyMilestones = [
     badgeClass: 'pill-emerald',
   },
   {
-    year: '2024',
+    year: '2026',
     title: 'BS Data Science & Applications',
     org: 'IIT Madras',
     description: 'Pursuing data science, mathematics, programming, and real-world problem solving through the IIT Madras program.',
@@ -177,20 +185,12 @@ const journeyMilestones = [
     badgeClass: 'pill-amber',
   },
   {
-    year: '2025',
+    year: '2026',
     title: 'BS Computer Science',
     org: 'University of the People',
     description: 'Deepening core CS foundations—algorithms, systems, databases, and full-stack software engineering.',
     badge: 'In Progress',
     badgeClass: 'pill-indigo',
-  },
-  {
-    year: '2025–26',
-    title: '15+ Shipped Projects',
-    org: 'Full-Stack · 3D · AI',
-    description: 'Built and deployed real-time video apps (GI-Meet), 3D Three.js games (MatchUp), media PWAs, and FastAPI tools.',
-    badge: 'Shipping',
-    badgeClass: 'pill-coral',
   },
 ]
 
