@@ -377,7 +377,7 @@ function App() {
           {/* Layer 3 (z-index: 3): Developer & Desk transparent canvas in front, lower so monitors touch only bottom of "PORTFOLIO" */}
           <div className="hero-dev-layer">
             <Suspense fallback={null}>
-              <HeroScene dark={true} cameraMode={cameraMode} />
+              <HeroScene dark={true} cameraMode={cameraMode} terminalOpen={terminalOpen} />
             </Suspense>
           </div>
 
